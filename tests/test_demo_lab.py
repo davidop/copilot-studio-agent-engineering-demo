@@ -51,12 +51,14 @@ class DemoLabTests(unittest.TestCase):
         self.assertFalse(result["available"])
         self.assertTrue(result["simulated"])
 
-    def test_proof_matrix_is_unfilled(self):
+    def test_proof_matrix_records_evaluation_results(self):
         with (LAB / "evaluation/proof-matrix.csv").open(newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(6, len(rows))
         self.assertIn("MIX-TOOL", {r["case_id"] for r in rows})
-        self.assertTrue(all(not r["real_evaluation_result"] for r in rows))
+        self.assertTrue(
+            all(r["real_evaluation_result"].startswith(("PASS;", "FAIL;")) for r in rows)
+        )
 
 
 if __name__ == "__main__":
