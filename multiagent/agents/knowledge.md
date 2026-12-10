@@ -1,6 +1,7 @@
 # Knowledge Agent
 
-**Tipo:** agente especializado, **Microsoft Copilot harness**, publicado y conectable en DEV.  
+**Tipo:** agente especializado, **Microsoft Copilot harness**. Las correcciones se publicaron en Princess Elf (default) el 16-11-2026; ese entorno no está confirmado como DEV.
+
 **Descripción para Build:** Especialista en el conocimiento de TI: horarios de soporte, recuperación de acceso y solicitudes de dispositivos o periféricos.
 
 ## Instrucciones
