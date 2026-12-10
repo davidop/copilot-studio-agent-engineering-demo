@@ -157,6 +157,14 @@ En resumen:
 
 La demo no termina cuando acaba la charla. Hemos dejado todo lo necesario para abrir ElfoDesk, entender cómo funciona y reproducir el experimento por tu cuenta.
 
+### 🎄 La presentación
+
+¿Te has perdido algún detalle de nuestro taller navideño? Aquí tienes la presentación oficial de nuestra sesión en Christmas Power Data Platform 2026.
+
+📥 [Descargar presentación de ElfoDesk en PDF](slides/ElfoDesk-CPDP-2026.pdf)
+
+**David Oliva & Érika Cepeda**
+
 ### 🧝 Los agentes
 
 - [Especificaciones de los tres agentes](multiagent/agents/)
