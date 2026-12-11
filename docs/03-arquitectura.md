@@ -1,5 +1,11 @@
 # Arquitectura — ElfoDesk Multi-Agent, Microsoft Copilot harness
 
+![Arquitectura de ElfoDesk: Orchestrator delega en Rudolph Security y Noël Knowledge dentro de Copilot Studio DEV; Agent Evaluation y Activity map alimentan el Quality Gate; GitHub Copilot gestiona el orquestador vía MCP y el repo valida specs offline con GitHub Actions](diagrams/elfodesk-architecture.png)
+
+Otras versiones: [tema oscuro](diagrams/elfodesk-architecture-dark.png) · [HTML interactivo](diagrams/elfodesk-architecture.html) (autocontenido, funciona offline). Representa la arquitectura objetivo descrita en este repo, no una ejecución verificada en el tenant; el inventario de `consultar-stock` es simulado.
+
+## Flujo detallado
+
 ```mermaid
 flowchart TD
  U["Solicitud IT: robo + recuperación + horario"] --> O["ElfoDesk Orchestrator<br/>Microsoft Copilot harness"]
