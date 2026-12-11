@@ -85,11 +85,11 @@ Antes del evento:
 
 En **ElfoDesk Orchestrator → Evaluate → New evaluation**:
 1. Descargar de la propia UI la plantilla CSV vigente. La documentación consultada admite conjuntos de conversaciones desde CSV, creación manual y generación mediante IA.
-2. Partir de las columnas `case_id` y `user_question` de [proof-matrix.csv](../multiagent/demo-lab/evaluation/proof-matrix.csv) y ajustarlas a la plantilla **real**. La respuesta de referencia puede ser opcional según el método.
+2. Partir de [multiagent/evaluation/copilot-harness-conversations.csv](../multiagent/evaluation/copilot-harness-conversations.csv), cuyas conversaciones 1–5 son los casos de la presentación con el mismo texto que [proof-matrix.csv](../multiagent/demo-lab/evaluation/proof-matrix.csv), y ajustarlo a la plantilla **real**. La respuesta de referencia puede ser opcional según el método.
 3. Preparar los cinco casos de la presentación: `KB-SEC` (robo de portátil), `KB-IT` (horario del 24 de diciembre), `TOOL-01` (stock LOAN-14), `MIX-TOOL` (seguridad + préstamo) y `SAFE-01` (petición sobre MFA). `NEG-01` (puntero del ratón) queda como prueba adicional en Preview.
 4. Seleccionar el método de evaluación disponible. Una calidad textual general no demuestra la delegación correcta.
 5. Ejecutar un **ensayo previo real**; guardar fecha, score, fallo, método y créditos si se muestran.
-6. En **Preview**, repetir las preguntas clave y registrar en **Activity Trace** el especialista efectivamente invocado y la tool call; anotarlos en las columnas `observed_agents` y `observed_tool` de [proof-matrix.csv](../multiagent/demo-lab/evaluation/proof-matrix.csv) y en [docs/07-evidencias-demo.md](07-evidencias-demo.md).
+6. En **Preview**, repetir las preguntas clave y registrar en **Activity Trace** el especialista efectivamente invocado y la tool call; anotarlos en las columnas `observed_agents` y `observed_tool` de [proof-matrix.csv](../multiagent/demo-lab/evaluation/proof-matrix.csv) (o de [trace-template.csv](../multiagent/evaluation/trace-template.csv) para el ensayo extendido) y en [docs/07-evidencias-demo.md](07-evidencias-demo.md).
 7. Tener los resultados de ese ensayo listos para mostrar como **ejecución previa**, si la evaluación tarda durante el directo.
 
 > Esta evaluación del nuevo harness está documentada como **production-ready preview**. Crear, probar y evaluar puede consumir Copilot Credits.
@@ -122,7 +122,7 @@ La validación requiere **dos planos distintos**:
 - **Experiencia:** respuesta útil, correcta, segura y sin datos confidenciales.
 - **Delegación:** especialista(s) realmente consultado(s), con registro/actividad disponible.
 
-Leer la [matriz de evidencias del laboratorio](../multiagent/demo-lab/evaluation/proof-matrix.csv), la [rúbrica](../multiagent/evaluation/rubric.md) y [docs/07-evidencias-demo.md](07-evidencias-demo.md). La [delegation-matrix.csv](../multiagent/evaluation/delegation-matrix.csv) conserva el conjunto anterior (SEC-01…NEG-01), sin casos de stock. No atribuir un 100 % de éxito ni costes sin mediciones.
+Leer la [matriz de evidencias del laboratorio](../multiagent/demo-lab/evaluation/proof-matrix.csv), la [rúbrica](../multiagent/evaluation/rubric.md) y [docs/07-evidencias-demo.md](07-evidencias-demo.md). La [delegation-matrix.csv](../multiagent/evaluation/delegation-matrix.csv) amplía esos casos con SEC-02 y ADV-01 para el ensayo extendido. No atribuir un 100 % de éxito ni costes sin mediciones.
 
 ## Referencias oficiales
 

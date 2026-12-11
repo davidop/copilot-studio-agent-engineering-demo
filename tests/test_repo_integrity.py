@@ -36,9 +36,21 @@ class DemoKitTests(unittest.TestCase):
         self.assertEqual(8,len(rows))
         self.assertEqual(8,len({r["id"] for r in rows}))
         expected={r["id"]:r["expected_agent_route"] for r in rows}
-        self.assertIn("Security Agent",expected["SEC-01"])
-        self.assertIn("Knowledge Agent",expected["KNO-01"])
-        self.assertIn("Security Agent + Knowledge Agent",expected["MIX-01"])
+        self.assertIn("Security Agent",expected["KB-SEC"])
+        self.assertIn("Knowledge Agent",expected["KB-IT"])
+        self.assertIn("Knowledge Agent",expected["TOOL-01"])
+        self.assertIn("Security Agent + Knowledge Agent",expected["MIX-TOOL"])
+
+    def test_evaluation_cases_match_proof_matrix(self):
+        with (ROOT / "multiagent/evaluation/delegation-matrix.csv").open(encoding="utf-8", newline="") as f:
+            matrix={r["id"]:r for r in csv.DictReader(f)}
+        with (ROOT / "multiagent/demo-lab/evaluation/proof-matrix.csv").open(encoding="utf-8", newline="") as f:
+            proof=list(csv.DictReader(f))
+        for row in proof:
+            with self.subTest(case=row["case_id"]):
+                self.assertIn(row["case_id"],matrix)
+                self.assertEqual(row["user_question"],matrix[row["case_id"]]["question"])
+                self.assertEqual(row["expected_tool"],matrix[row["case_id"]]["expected_tool"])
 
     def test_architecture_art(self):
         for n in range(10,14):
