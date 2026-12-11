@@ -153,6 +153,12 @@ En resumen:
 - ✨ **Ilustraciones ElfoDesk** → storytelling, README y presentación
 - 🛠️ **SVG/PNG técnicos** → arquitectura, documentación y evolución del proyecto
 
+### 🗺️ Diagrama técnico de arquitectura
+
+Agentes, recursos, evaluación y circuito de desarrollo en una sola imagen. Más detalle y versiones oscura e interactiva en [Arquitectura](docs/03-arquitectura.md).
+
+[![Arquitectura técnica de ElfoDesk: Orchestrator delega en Rudolph Security y Noël Knowledge dentro de Copilot Studio DEV; Agent Evaluation y Activity map alimentan el Quality Gate; GitHub Copilot gestiona el orquestador vía MCP y el repo valida specs offline con GitHub Actions](docs/diagrams/elfodesk-architecture.png)](docs/diagrams/elfodesk-architecture.png)
+
 ## 🎁 ¿Qué hay dentro de la caja?
 
 La demo no termina cuando acaba la charla. Hemos dejado todo lo necesario para abrir ElfoDesk, entender cómo funciona y reproducir el experimento por tu cuenta.
