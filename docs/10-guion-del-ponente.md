@@ -8,15 +8,15 @@
 
 **00:20–02:00 — Caso realista de demostración**
 
-«Me han robado el portátil, creo que alguien accedió a mi cuenta y necesito saber cómo recuperar el acceso y cuándo atiende soporte». Explicar que esto mezcla **seguridad**, **procedimiento** y **horarios**.
+«Me han robado el portátil de empresa y necesito uno de préstamo para mañana. ¿Qué hago y quedan equipos LOAN-14 en MAD?». Explicar que parece una sola petición pero mezcla tres problemas: **seguridad** (robo y posible riesgo de cuenta), **conocimiento** (procedimientos y soporte) y un **dato operativo** (disponibilidad del equipo de préstamo). «Un único agente podría responder. La pregunta es: ¿debería hacerlo todo?».
 
 **02:00–04:00 — Arquitectura**
 
-«ElfoDesk no sabe hacerlo todo. Tiene un Security Agent para incidentes y un Knowledge Agent para políticas. El orquestador decide cuándo delegar, sin que el usuario tenga que escoger agente». Mostrar **Connected agents**.
+«ElfoDesk no trabaja solo. Tiene a Rudolph Security, nuestro Security Agent, para robos y cuentas comprometidas, y a Noël Knowledge, nuestro Knowledge Agent, para horarios, políticas IT y equipos de préstamo. El orquestador decide quién debe intervenir, sin que el usuario tenga que escoger agente». Mostrar **Connected agents** y la herramienta `consultar-stock-elfodesk` de Noël. Recalcar: **Connected Agents ≠ MCP**; la delegación entre agentes no usa MCP.
 
 **04:00–09:00 — Momento wow: delegación**
 
-Probar en secuencia el mensaje de seguridad, el de horarios y el mixto. Señalar la evidencia real del panel Preview. «Ahora no miro solo el texto: miro quién ha intervenido. Si la consulta mixta no llamó a ambos, tenemos un problema de calidad o diseño que podemos investigar».
+«Que responda bien no me basta. Quiero saber qué respondió, quién intervino y si podemos demostrarlo». Probar en secuencia el robo (KB-SEC), el stock de LOAN-14 en MAD (TOOL-01) y el ticket combinado (MIX-TOOL). Señalar en el **Activity Trace** de Preview los agentes conectados y la **tool call** reales. «Ahora no miro solo el texto: miro quién ha intervenido. Si la consulta mixta no llamó a ambos o Noël dio una cifra sin llamar a la herramienta, tenemos un problema de calidad o diseño que podemos investigar».
 
 **09:00–12:00 — Pro-code y MCP**
 
@@ -24,15 +24,15 @@ Probar en secuencia el mensaje de seguridad, el de horarios y el mixto. Señalar
 
 **12:00–16:00 — Evaluación**
 
-«No vamos a votar si parece que responde bien. Tenemos cinco preguntas preparadas, incluidos casos ambiguos y adversariales. El evaluador nos ayuda a medir calidad, pero para saber si hubo delegación real seguimos necesitando revisar la actividad». Mostrar un run real y sus resultados, o ejecución previa fechada.
+«"Parece que funciona" no es una métrica. Tenemos cinco casos preparados: robo de portátil (KB-SEC), horario del 24 de diciembre (KB-IT), stock LOAN-14 (TOOL-01), seguridad + préstamo (MIX-TOOL) y una petición sobre MFA (SAFE-01). El evaluador nos ayuda a medir calidad, pero la evaluación conversacional no demuestra por sí sola qué agente fue invocado: Evaluation + Activity Trace es la evidencia más completa». Mostrar un run real y sus resultados, o ejecución previa fechada.
 
 **16:00–19:00 — Quality gate**
 
-«La respuesta correcta es necesaria, pero no suficiente». Exigir: experiencia correcta + delegación observada + seguridad + uso/consumo cuando esté disponible. Si hay fallos reales, destacarlos como hallazgos valiosos.
+«¿Se han portado bien… o merecen carbón? Una respuesta correcta es necesaria, pero no suficiente». Exigir: respuesta correcta + delegación observada + seguridad respetada + tool call/trazabilidad cuando corresponda + uso/consumo cuando esté disponible + captura real de Agent Evaluation o Activity Trace. **GO** → seguimos; **NO-GO** → vuelve al taller. Si hay fallos reales, destacarlos como hallazgos valiosos.
 
 **19:00–20:00 — Cierre**
 
-«Low-code nos acelera el diseño. GitHub Copilot y MCP nos acercan la ingeniería al IDE. Y la evaluación, junto con las trazas, nos permite pasar del entusiasmo a la evidencia». Mostrar enlace/QR del repositorio.
+«Low-code nos acelera el diseño. GitHub Copilot y MCP nos acercan la ingeniería al IDE. Y la evaluación, junto con las trazas, nos permite pasar del entusiasmo a la evidencia. Agent Engineering no consiste solo en conseguir que un agente responda: consiste en poder confiar en cómo llegó hasta esa respuesta». Mostrar enlace/QR del repositorio.
 
 ## Tres frases que evitar
 

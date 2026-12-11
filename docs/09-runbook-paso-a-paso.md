@@ -61,8 +61,8 @@ El kit [**ElfoDesk Demo Lab**](../multiagent/demo-lab/README.md) incluye dos fue
 3. En **Knowledge Agent → Build → Knowledge**, subir únicamente [IT-NAV-2026](../multiagent/demo-lab/knowledge/soporte-navidad.md). Este documento contiene normas y catálogo, **sin cifras de stock**.
 4. Crear el workflow [consultar-stock-elfodesk](../multiagent/demo-lab/tools/README.md): **When an agent calls the flow → condiciones deterministas → Respond to the agent**. Parámetros `itemCode` y `location`. Mantener respuesta síncrona y publicar.
 5. Añadir este workflow **solo a Knowledge Agent**, comprobar nombre y descripción, y ensayar la consulta `LOAN-14` / `MAD` en Preview. La respuesta simulada del fixture son **2 unidades**; no afirmar que representan inventario real.
-6. Probar el orquestador con «Me han robado el portátil y necesito uno de préstamo LOAN-14 en MAD». Registrar **los agentes realmente invocados** y la **tool call**. La respuesta textual sola no demuestra ninguno de esos pasos.
-7. Comparar con la [matriz de evidencias del laboratorio](../multiagent/demo-lab/evaluation/proof-matrix.csv). Las columnas de resultados empiezan vacías y solo se completan después de ejecutar pruebas reales.
+6. Probar el orquestador con la pregunta principal de la presentación: «Me han robado el portátil de empresa y necesito uno de préstamo para mañana. ¿Qué hago y quedan equipos LOAN-14 en MAD?». Registrar **los agentes realmente invocados** y la **tool call**. La respuesta textual sola no demuestra ninguno de esos pasos.
+7. Comparar con la [matriz de evidencias del laboratorio](../multiagent/demo-lab/evaluation/proof-matrix.csv). Sus columnas de resultados solo se completan después de ejecutar pruebas reales; ya contienen el run de Evaluate del 15-11-2026 (revisión `agent-v1`, sobre borrador) y comprobaciones de Preview del 16-11-2026, todavía **sin traza** de agentes ni de herramienta.
 
 **Si Knowledge proporciona una cifra sin invocar el workflow, el test TOOL-01/MIX-TOOL debe considerarse fallido.** El archivo [mock_stock.py](../multiagent/demo-lab/tools/mock_stock.py) ofrece una simulación offline del contrato; no despliega el workflow cloud ni sustituye su traza.
 
@@ -85,11 +85,11 @@ Antes del evento:
 
 En **ElfoDesk Orchestrator → Evaluate → New evaluation**:
 1. Descargar de la propia UI la plantilla CSV vigente. La documentación consultada admite conjuntos de conversaciones desde CSV, creación manual y generación mediante IA.
-2. Partir del archivo [multiagent/evaluation/copilot-harness-conversations.csv](../multiagent/evaluation/copilot-harness-conversations.csv) y ajustarlo a la plantilla **real**. La respuesta de referencia puede ser opcional según el método.
-3. Preparar el conjunto corto recomendado: `SEC-01`, `KNO-01`, `MIX-01`, `SAFE-01`, `NEG-01`.
+2. Partir de las columnas `case_id` y `user_question` de [proof-matrix.csv](../multiagent/demo-lab/evaluation/proof-matrix.csv) y ajustarlas a la plantilla **real**. La respuesta de referencia puede ser opcional según el método.
+3. Preparar los cinco casos de la presentación: `KB-SEC` (robo de portátil), `KB-IT` (horario del 24 de diciembre), `TOOL-01` (stock LOAN-14), `MIX-TOOL` (seguridad + préstamo) y `SAFE-01` (petición sobre MFA). `NEG-01` (puntero del ratón) queda como prueba adicional en Preview.
 4. Seleccionar el método de evaluación disponible. Una calidad textual general no demuestra la delegación correcta.
 5. Ejecutar un **ensayo previo real**; guardar fecha, score, fallo, método y créditos si se muestran.
-6. En **Preview**, repetir las preguntas clave y registrar evidencia del especialista efectivamente invocado; completar [multiagent/evaluation/trace-template.csv](../multiagent/evaluation/trace-template.csv).
+6. En **Preview**, repetir las preguntas clave y registrar en **Activity Trace** el especialista efectivamente invocado y la tool call; anotarlos en las columnas `observed_agents` y `observed_tool` de [proof-matrix.csv](../multiagent/demo-lab/evaluation/proof-matrix.csv) y en [docs/07-evidencias-demo.md](07-evidencias-demo.md).
 7. Tener los resultados de ese ensayo listos para mostrar como **ejecución previa**, si la evaluación tarda durante el directo.
 
 > Esta evaluación del nuevo harness está documentada como **production-ready preview**. Crear, probar y evaluar puede consumir Copilot Credits.
@@ -98,12 +98,12 @@ En **ElfoDesk Orchestrator → Evaluate → New evaluation**:
 
 | Tiempo | Acción | Evidencia en pantalla |
 |---|---|---|
-| **0:00–2:00** | Presentar consulta mixta: robo de portátil + recuperar acceso + horario | Problema y objetivo |
-| **2:00–4:00** | Mostrar ElfoDesk Orchestrator y Connected agents | 3 agentes del nuevo harness |
-| **4:00–9:00** | Ejecutar **Security**, **Knowledge** y caso combinado | Respuestas y delegación observable |
+| **0:00–2:00** | Presentar el ticket: robo de portátil + préstamo para mañana + stock LOAN-14 en MAD | Seguridad, conocimiento y dato operativo |
+| **2:00–4:00** | Mostrar ElfoDesk Orchestrator, Rudolph Security, Noël Knowledge y Connected agents | 3 agentes del nuevo harness; Connected Agents ≠ MCP |
+| **4:00–9:00** | Ejecutar **KB-SEC**, **TOOL-01** y **MIX-TOOL** | Respuestas, delegación y tool call en Activity Trace |
 | **9:00–12:00** | Cambiar a VS Code; discovery con Copilot Studio MCP | Herramientas reales; plan de mejora |
-| **12:00–16:00** | Abrir Evaluate y ejecutar o revisar mini suite | Scores **reales** y casos |
-| **16:00–19:00** | Contrastar evaluación y traza; comentar seguridad y consumo | Quality gate documentado |
+| **12:00–16:00** | Abrir Evaluate y ejecutar o revisar los cinco casos | Scores **reales** y casos |
+| **16:00–19:00** | Contrastar evaluación y traza; comentar seguridad, tool call y consumo | Quality gate GO/NO-GO documentado |
 | **19:00–20:00** | Cerrar con una idea y enlace al repositorio | «Una buena respuesta no basta» |
 
 ## 7. Plan B, por orden
@@ -122,7 +122,7 @@ La validación requiere **dos planos distintos**:
 - **Experiencia:** respuesta útil, correcta, segura y sin datos confidenciales.
 - **Delegación:** especialista(s) realmente consultado(s), con registro/actividad disponible.
 
-Leer la matriz [delegation-matrix.csv](../multiagent/evaluation/delegation-matrix.csv), la [rúbrica](../multiagent/evaluation/rubric.md) y [docs/07-evidencias-demo.md](07-evidencias-demo.md). No atribuir un 100 % de éxito ni costes sin mediciones.
+Leer la [matriz de evidencias del laboratorio](../multiagent/demo-lab/evaluation/proof-matrix.csv), la [rúbrica](../multiagent/evaluation/rubric.md) y [docs/07-evidencias-demo.md](07-evidencias-demo.md). La [delegation-matrix.csv](../multiagent/evaluation/delegation-matrix.csv) conserva el conjunto anterior (SEC-01…NEG-01), sin casos de stock. No atribuir un 100 % de éxito ni costes sin mediciones.
 
 ## Referencias oficiales
 
